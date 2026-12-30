@@ -7,6 +7,19 @@ Nothing has to be installed.
 The networks and their weights are ArtCNN's. New is the way they are calculated: with cooperative matrices (`GL_KHR_cooperative_matrix`)
 instead of ordinary shader arithmetic. On the card they were tested on, a picture takes between a quarter and a little more than half of the time.
 
+**The result is not exactly the same as that of ArtCNN's own shaders.** Both round to 16 bit floats, but at different places in the calculation. Put beside
+ArtCNN's shader, in steps of 1/255:
+
+| | three frames of an anime, 1920x1080 | artificial pictures made to be hard (noise, black and white from pixel to pixel) |
+|---|---|---|
+| `C4F16` | 91 to 94 % of the pixels the same, the others 1 step, hardly any 2 | 3 steps at most |
+| `C4F32` | 93 to 95 % the same, the others 1 step, hardly any 2 | 3 steps at most |
+| `R4F32_YCbCr` | 51 to 59 % the same, nearly all others 1 step, 3 at most | 8 % of the pixels 3 steps or more, up to 15. In a picture of slopes and thin lines up to 6 |
+
+That does not mean that this version is the worse one: measured against the network calculated in 32 bits it is mostly the nearer of the two, see
+[How exact they are](#how-exact-they-are). But if you need precisely the result of ArtCNN's shaders, use those. The `DN` and `DS` versions were not
+compared in this way.
+
 This project is not affiliated with ArtCNN, mpv, libplacebo or NVIDIA.
 
 ## The shaders
@@ -95,8 +108,8 @@ to pixel, stripes and noise.
 | `R8F64` | 63.8 dB (1.4) | | 59.4 dB (2.6) | |
 | `R16F96` | 61.7 dB (2.3) | | 52.6 dB (5.0) | |
 
-So they are not the same to the last bit as ArtCNN's shaders, but mostly nearer to the network. The other files and sizes from 32x8 to 720x404, odd ones too, gave
-similar numbers; the largest error of all was 12 steps, in one pixel of `R4F32_YCbCr`.
+The other files and sizes from 32x8 to 720x404, odd ones too, gave similar numbers. The largest error of all was 12 steps, in one pixel of `R4F32_YCbCr` in a
+hard picture; ArtCNN's own shader has errors of that size there too.
 
 Every shader was also given two pictures in turn, 60 times each, at two sizes, and gave bit for bit the same result every time.
 
