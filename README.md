@@ -24,16 +24,18 @@ That does not mean that this version is the worse one: measured against the netw
 [How exact they are](#how-exact-they-are). But if you need precisely the result of ArtCNN's shaders, use those. The `DN` and `DS` versions were not
 compared in this way.
 
-Here is what that looks like: ArtCNN's shaders on the left, these in the middle, on the right the difference 40 times as strong (grey: none). In this part of the
-picture it is 2 steps at most for `C4F16` and `C4F32` and 4 for `R4F32_YCbCr`, after conversion to RGB. Click on a picture to see it in full size.
+Here is what that looks like, with normal scaling on the left of every row: then ArtCNN's shader, this version, and the difference between these two 40 times as
+strong (grey: none). In this part of the picture it is 1 step at most for `C4F16`, 2 for `C4F32` and 4 for `R4F32_YCbCr`, after conversion to RGB. Click on a
+picture to see it in full size.
 
-![ArtCNN's own shaders, this version and the difference, on a part of a still from Kiki's Delivery Service](images/original-street.png)
+![Normal scaling, ArtCNN's own shaders, this version and the difference, on an eye in a still from When Marnie Was There](images/original-eye.png)
 
-And the networks beside each other, all calculated by the shaders of this repository:
+And the networks beside each other, all calculated by the shaders of this repository. The last picture shows what the largest of them changes against normal
+scaling: the edges.
 
-![Lanczos and the five networks on a part of a still from Kiki's Delivery Service](images/networks-street.png)
+![Normal scaling and the five networks on an eye in a still from When Marnie Was There](images/networks-eye.png)
 
-![Lanczos and the five networks on an eye in a still from When Marnie Was There](images/networks-eye.png)
+![Normal scaling and the five networks on a part with many lines of a still from Kiki's Delivery Service](images/networks-lines.png)
 
 <sub>Stills: © 1989 Eiko Kadono/Hayao Miyazaki/Studio Ghibli, N and © 2014 Joan G. Robinson/Keiko Niwa/Studio Ghibli, NDHDMTK. Not under the licence of this
 repository, see [images/README.md](images/README.md).</sub>
