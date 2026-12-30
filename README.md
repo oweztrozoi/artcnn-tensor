@@ -4,7 +4,11 @@ Some of the neural networks of [ArtCNN](https://github.com/Artoriuz/ArtCNN), whi
 [mpv](https://mpv.io) that calculate on the **tensor cores** of NVIDIA RTX cards. Each is a single `.glsl` file, loaded like any other shader.
 Nothing has to be installed.
 
-The networks and their weights are ArtCNN's. New is the way they are calculated: with cooperative matrices (`GL_KHR_cooperative_matrix`)
+> **Credit where credit is due:** the networks and their weights are the work of [ArtCNN](https://github.com/Artoriuz/ArtCNN) by **João Chrisóstomo**, whose shaders
+> also name **Kacper Michajłow**. If you like the pictures, that is their work. ArtCNN is under the MIT License, see [LICENSE.ArtCNN](LICENSE.ArtCNN) and the head
+> of each file in `shaders`. What was written for this project (tools, tests, the passes) is under the MIT License too: [LICENSE](LICENSE).
+
+New here is only the way the networks are calculated: with cooperative matrices (`GL_KHR_cooperative_matrix`)
 instead of ordinary shader arithmetic. On the card they were tested on, a picture takes between a quarter and a little more than half of the time.
 
 **The result is not exactly the same as that of ArtCNN's own shaders.** Both round to 16 bit floats, but at different places in the calculation. Put beside
